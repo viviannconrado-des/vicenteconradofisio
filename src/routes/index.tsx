@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { EntranceAnimations } from '@/components/site/EntranceAnimations';
 import { createFileRoute } from '@tanstack/react-router';
 import { Header } from '@/components/site/Header';
 import { Hero } from '@/components/site/Hero';
@@ -22,8 +24,10 @@ export const Route = createFileRoute('/')({
 });
 
 function Index() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return <>
-    <Header />
+    <Header onMenuChange={setMenuOpen} />
+    <EntranceAnimations />
     <main className="page-sections">
       <Hero />
       <ServiceIndicators />
@@ -33,6 +37,6 @@ function Index() {
       <FAQ />
       <ContactSection />
     </main>
-    <FloatingWhatsAppCTA />
+    <FloatingWhatsAppCTA menuOpen={menuOpen} />
   </>;
 }

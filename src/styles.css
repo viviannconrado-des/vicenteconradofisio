@@ -81,11 +81,10 @@ p { max-width: 62ch; text-wrap: pretty; overflow-wrap: anywhere; }
 @media (max-width: 399px) { .professional-name { font-size: 17px; } }
 @media (min-width: 768px) {
   .section-card { min-height: 400px; }
-  .floating-whatsapp { left: auto; right: 40px; bottom: 32px; }
   .site-footer { min-height: 120px; }
   .pillar-icon { width: 48px; height: 48px; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .desktop-nav { display: flex; align-items: center; gap: 32px; font-size: 17px; font-weight: 500; }
   .desktop-nav > a:not(.whatsapp-link):hover { color: var(--blue); }
   .menu-toggle, .mobile-menu-backdrop { display: none; }
@@ -175,3 +174,26 @@ p { max-width: 62ch; text-wrap: pretty; overflow-wrap: anywhere; }
   .has-photo .about-layout { grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .timeline-item, .step-number, .expand-panel { transition: none; } }
+
+/* An independent native scroll area keeps the mobile dock off the content. */
+.mobile-contact-dock { display: none; }
+@media (max-width: 899px) {
+  :root { --mobile-dock-space: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  html.has-mobile-contact { height: 100%; overflow: hidden; }
+  .has-mobile-contact body { height: calc(100dvh - var(--mobile-dock-space)); overflow-y: auto; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + var(--page-gap)); }
+  .mobile-contact-dock { display: flex; position: fixed; inset: auto 0 0; height: var(--mobile-dock-space); padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--page); z-index: 20; opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none; transition: opacity 450ms var(--entrance-easing), transform 450ms var(--entrance-easing), visibility 450ms; }
+  .mobile-contact-dock.is-visible { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
+  .mobile-contact-dock .floating-whatsapp { position: static; width: 100%; min-height: 60px; padding-block: 10px; font-size: 18px; }
+  .mobile-menu-panel { max-height: calc(100dvh - var(--header-height)); }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .site-header { padding-inline: 32px; }
+  .professional-name { font-size: 17px; }
+  .desktop-nav { gap: 16px; font-size: 15px; }
+  .desktop-nav .whatsapp-link { padding-inline: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .has-mobile-contact body { scroll-behavior: auto; }
+  .mobile-contact-dock, .expand-icon, .menu-toggle span, .whatsapp-link, .pillar-card { transition: none; }
+  .mobile-contact-dock { transform: none; }
+}

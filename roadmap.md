@@ -1,5 +1,4 @@
 # Tarefas
-- [x] Preencher as sete seções com o conteúdo exato e o ritmo de cores solicitado.
-- [x] Implementar pilares e perguntas expansíveis, etapas em leitura e rodapé no contato.
-- [x] Verificar textos, navegação, teclado, layout móvel e texto ampliado.
-- [x] Incorporar fotos A e B em WebP, com proporção 4:5 e carregamento adequado.
+- [ ] Adicionar entradas discretas, uma vez por elemento, com respeito à redução de movimento.
+- [ ] Ajustar contato persistente móvel, sem sobreposição e com regras de visibilidade solicitadas.
+- [ ] Verificar foco, menu, navegação nativa, desktop e celular no navegador e nos testes.

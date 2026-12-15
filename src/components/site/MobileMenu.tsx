@@ -4,7 +4,7 @@ import { navigation } from '@/config/content';
 export function MobileMenu({ onClose }: { onClose: () => void }) {
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const previousFocus = document.activeElement;
+    const toggleButton = document.getElementById('mobile-menu-toggle');
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     panel.current?.querySelector<HTMLAnchorElement>('a')?.focus();
@@ -24,7 +24,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKey);
-      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+      toggleButton?.focus({ preventScroll: true });
     };
   }, [onClose]);
 

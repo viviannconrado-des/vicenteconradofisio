@@ -1,4 +1,4 @@
-:root { --motion-duration: 200ms; --motion-easing: ease; --button-lift: -2px; }
+:root { --motion-duration: 200ms; --motion-easing: ease; --button-lift: -2px; --entrance-duration: 450ms; --entrance-stagger: 60ms; --entrance-easing: cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-duration: 0ms; --button-lift: 0px; }
   html { scroll-behavior: auto; }

@@ -5,7 +5,7 @@ import { professional } from '@/config/professional';
 import { MobileMenu } from './MobileMenu';
 import { WhatsAppLink } from './WhatsAppLink';
 
-export function Header() {
+export function Header({ onMenuChange }: { onMenuChange?: (open: boolean) => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const hydrated = useHydrated();
@@ -22,6 +22,13 @@ export function Header() {
       document.documentElement.style.removeProperty('--header-height');
     };
   }, []);
+  useEffect(() => { onMenuChange?.(menuOpen); }, [menuOpen, onMenuChange]);
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 900px)');
+    const closeOnDesktop = () => { if (desktop.matches) closeMenu(); };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, [closeMenu]);
   return <>
     <header ref={header} className="site-header">
       <a className="professional-name" href="#inicio" aria-label={`${professional.name}, ${professional.title} — Início`}>

@@ -38,3 +38,6 @@ use the editor.
 - Share expandable behavior in `ExpandableCard`; pillars always show content on desktop while FAQ remains interactive at every size.
 - Place `Footer` inside `ContactSection`; this keeps the last section and footer in one dark card.
 - Keep optional photo sources and focal positions in `photographs.ts`; absent photos must produce text-only layouts without blank slots.
+- Use `EntranceAnimations` for one-shot Intersection Observer entry animations via WAAPI; never pre-hide content or animate hero text and its primary CTA, and cancel on reduced motion.
+- `FloatingWhatsAppCTA` observes the hero button and whole contact card, receives menu state from the route, and is CSS-hidden at the same desktop threshold as header navigation.
+- On mobile the body remains a native scroll area with a reserved bottom dock zone; this prevents the persistent contact link from covering readable or interactive content.
