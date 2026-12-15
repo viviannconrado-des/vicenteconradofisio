@@ -181,8 +181,8 @@ p { max-width: 62ch; text-wrap: pretty; overflow-wrap: break-word; hyphens: none
   :root { --mobile-dock-space: calc(100px + env(safe-area-inset-bottom, 0px)); }
   html.has-mobile-contact { height: 100%; overflow: hidden; }
   .has-mobile-contact body { height: calc(100dvh - var(--mobile-dock-space)); overflow-y: auto; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + var(--page-gap)); }
-  .mobile-contact-dock { display: flex; position: fixed; inset: auto 0 0; height: var(--mobile-dock-space); padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--page); z-index: 20; opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none; transition: opacity 450ms var(--entrance-easing), transform 450ms var(--entrance-easing), visibility 450ms; }
-  .mobile-contact-dock.is-visible { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
+  .mobile-contact-dock { display: flex; position: fixed; inset: auto 0 0; height: var(--mobile-dock-space); padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--page); z-index: 20; opacity: 0; transform: translateY(100%); visibility: hidden; pointer-events: none; transition: opacity 280ms ease, transform 280ms ease, visibility 0s linear 280ms; }
+  .mobile-contact-dock.is-visible { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; transition-delay: 0s; }
   .mobile-contact-dock .floating-whatsapp { position: static; width: 100%; min-height: 60px; padding-block: 10px; font-size: 18px; }
   .mobile-menu-panel { max-height: calc(100dvh - var(--header-height)); }
 }
