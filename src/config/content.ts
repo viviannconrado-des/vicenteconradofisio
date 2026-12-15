@@ -98,7 +98,7 @@ export const content = {
   "contactSection": {
     "title": "Vamos conversar sobre o que você ou seu familiar precisa?",
     "support": "Se você tem dúvidas sobre como funciona o atendimento domiciliar ou quer verificar disponibilidade de horários, envie uma mensagem. Terei prazer em explicar como posso ajudar.",
-    "button": "Falar no WhatsApp — (85) 99668-3642"
+    "button": "Falar no WhatsApp"
   },
   "footer": {
     "lines": [
