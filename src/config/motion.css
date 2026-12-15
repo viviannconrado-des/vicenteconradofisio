@@ -1,0 +1,5 @@
+:root { --motion-duration: 200ms; --motion-easing: ease; --button-lift: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration: 0ms; --button-lift: 0px; }
+  html { scroll-behavior: auto; }
+}

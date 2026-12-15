@@ -1,0 +1,8 @@
+:root {
+  --font-site: 'TikTok Sans', system-ui, sans-serif;
+  --type-h1: clamp(40px, 10vw, 92px);
+  --type-h2: clamp(32px, 6vw, 56px);
+  --type-h3: clamp(20px, 2.4vw, 24px);
+  --type-body: 18px;
+}
+@media (min-width: 768px) { :root { --type-body: 19px; } }

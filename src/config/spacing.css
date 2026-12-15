@@ -1,0 +1,14 @@
+:root {
+  --page-gap: 12px;
+  --section-radius: 24px;
+  --inner-radius: 16px;
+  --photo-radius: 20px;
+  --section-y: 56px;
+  --section-x: 22px;
+  --container-max: 1240px;
+  --header-min-height: 92px;
+  --header-height: var(--header-min-height);
+}
+@media (min-width: 768px) {
+  :root { --page-gap: 16px; --section-radius: 28px; --section-y: 112px; --section-x: 48px; --header-min-height: 112px; }
+}

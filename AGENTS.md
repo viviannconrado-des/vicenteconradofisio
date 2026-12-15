@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the one-page composition in `src/routes/index.tsx` and its site components in `src/components/site/`; this preserves the requested independently editable sections.
+- Keep text, professional details, WhatsApp configuration, and photo paths in separate `src/config` modules; shared values must have one source of truth.
+- Keep palette, typography, spacing, and motion in separate `src/config/*.css` files imported by `src/styles.css`; use semantic tokens and keep light-only styling.
+- All WhatsApp controls use `WhatsAppLink` and the centralized URL; this prevents divergent contact destinations.
+- Keep section components empty until section content is explicitly requested; do not add sample prose, generated images, or skeleton content.
