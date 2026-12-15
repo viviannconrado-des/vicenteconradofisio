@@ -8,7 +8,6 @@ import { AboutProfessional } from '@/components/site/AboutProfessional';
 import { FAQ } from '@/components/site/FAQ';
 import { ContactSection } from '@/components/site/ContactSection';
 import { FloatingWhatsAppCTA } from '@/components/site/FloatingWhatsAppCTA';
-import { Footer } from '@/components/site/Footer';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -35,6 +34,5 @@ function Index() {
       <ContactSection />
     </main>
     <FloatingWhatsAppCTA />
-    <Footer />
   </>;
 }

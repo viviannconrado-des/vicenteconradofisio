@@ -35,11 +35,11 @@ body { margin: 0; background: var(--page); color: var(--ink); font-family: var(-
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 :focus-visible { outline: 3px solid var(--sapphire); outline-offset: 5px; }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1, h2, h3 { text-wrap: balance; margin: 0; overflow-wrap: anywhere; }
 h1 { font-size: var(--type-h1); font-weight: 700; letter-spacing: -.04em; line-height: 1.06; }
 h2 { font-size: var(--type-h2); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 h3 { font-size: var(--type-h3); font-weight: 600; line-height: 1.3; }
-p { max-width: 62ch; text-wrap: pretty; }
+p { max-width: 62ch; text-wrap: pretty; overflow-wrap: anywhere; }
 
 .site-header { position: fixed; inset: 0 0 auto; min-height: var(--header-min-height); padding: 16px calc(var(--page-gap) + var(--section-x)); background: var(--page); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; z-index: 30; }
 .professional-name { font-size: 19px; line-height: 1.4; width: fit-content; min-width: 0; }
@@ -60,7 +60,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .content-icon { color: var(--blue); width: 30px; height: 30px; }
 .pillar-icon { color: var(--blue); width: 30px; height: 30px; }
 
-.whatsapp-link { min-height: 60px; padding: 14px 28px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; line-height: 1.4; text-align: center; transition: background-color var(--motion-duration) var(--motion-easing), transform var(--motion-duration) var(--motion-easing); }
+.whatsapp-link { min-height: 60px; padding: 14px 28px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; line-height: 1.4; text-align: center; overflow-wrap: anywhere; transition: background-color var(--motion-duration) var(--motion-easing), transform var(--motion-duration) var(--motion-easing); }
 .whatsapp-link svg { flex-shrink: 0; }
 .whatsapp-primary { background: var(--blue); color: var(--bg); }
 .whatsapp-secondary { background: transparent; border: 1.5px solid var(--blue); color: var(--blue); }
@@ -91,3 +91,87 @@ p { max-width: 62ch; text-wrap: pretty; }
   .menu-toggle, .mobile-menu-backdrop { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Seven-section presentation */
+:root {
+  --on-dark-tint: color-mix(in oklch, var(--bg) 7%, transparent);
+  --on-dark-active: color-mix(in oklch, var(--bg) 13%, transparent);
+  --on-dark-number: color-mix(in oklch, var(--bg) 28%, transparent);
+  --on-dark-divider: color-mix(in oklch, var(--bg) 20%, transparent);
+  --tint-hover: color-mix(in oklch, var(--blue) 10%, transparent);
+  --reading-duration: 300ms;
+}
+.page-sections { padding-bottom: var(--page-gap); }
+.section-card { min-height: 0; }
+.section-dark { background: var(--ink); color: var(--bg); }
+.hero-layout, .about-layout { display: grid; gap: 28px; align-items: center; }
+.hero-copy, .about-copy, .sticky-copy { min-width: 0; }
+.hero-copy h1 { margin-top: 28px; hyphens: auto; }
+.hero-section:not(.has-photo) .hero-copy { max-width: 1100px; }
+.location-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid color-mix(in oklch, var(--blue) 24%, transparent); border-radius: 9999px; font-size: 15px; line-height: 1.5; max-width: 100%; }
+.location-chip svg { color: var(--blue); flex-shrink: 0; }
+.hero-subtitle { margin-block: 28px 32px; }
+.hero-copy > .whatsapp-link { width: 100%; }
+.section-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.split-layout { display: grid; gap: 32px; }
+.sticky-copy p { margin-block: 24px 0; }
+.indicator-list, .timeline-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.indicator-item { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 18px; padding: 24px; align-items: start; }
+.indicator-item p { font-size: 20px; margin: 0; line-height: 1.6; }
+.indicator-item svg { margin-top: 5px; }
+.timeline-item { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 20px; background: var(--on-dark-tint); border-radius: var(--inner-radius); padding: 24px; transition: background-color var(--reading-duration) ease; }
+.timeline-item.is-active { background: var(--on-dark-active); }
+.step-number { font-size: 46px; font-weight: 600; color: var(--on-dark-number); line-height: 1; transition: color var(--reading-duration) ease; font-variant-numeric: tabular-nums; }
+.timeline-item.is-active .step-number { color: var(--caramel); }
+.timeline-item p { margin: 14px 0 0; }
+.pillars-grid, .faq-list { display: grid; gap: 12px; }
+.expandable-card { padding-inline: 22px; }
+.expandable-card h3 { font-size: inherit; font-weight: 600; }
+.expandable-card h3 button { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; align-items: center; width: 100%; border: 0; padding: 24px 0; text-align: left; color: inherit; background: transparent; font-weight: 600; line-height: 1.35; cursor: pointer; font-size: 21px; }
+.pillar-card h3 button { grid-template-columns: 30px minmax(0,1fr) auto; font-size: 20px; gap: 12px; }
+.expand-icon { flex-shrink: 0; color: var(--blue); transition: transform var(--motion-duration) ease; }
+.is-open .expand-icon { transform: rotate(45deg); }
+.expand-panel { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows var(--motion-duration) ease, opacity var(--motion-duration) ease, visibility var(--motion-duration); }
+.is-open .expand-panel { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.expand-panel-inner { min-height: 0; overflow: hidden; }
+.expand-description { padding-bottom: 24px; }
+.expand-description p { margin: 0; }
+.pillar-desktop-heading { display: none; }
+.about-copy p { margin: 24px 0 0; }
+.about-copy p:first-of-type { font-size: 22px; }
+.about-copy strong { font-weight: 700; }
+.about-layout:not(:has(img)) { max-width: 900px; }
+.faq-content { max-width: 900px; margin-inline: auto; }
+.faq-list { margin-top: 40px; }
+.contact-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.contact-copy h2 { font-size: clamp(34px, 7vw, 68px); max-width: 15ch; }
+.contact-copy p { margin-block: 28px 32px; max-width: 56ch; }
+.contact-copy .whatsapp-link { width: 100%; max-width: 440px; }
+.site-footer { min-height: 0; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--on-dark-divider); text-align: center; }
+.site-footer p { max-width: none; margin: 0; font-size: 16px; }
+.site-footer p + p { margin-top: 8px; }
+.contact-section { padding-bottom: 112px; }
+@media (min-width: 768px) {
+  .hero-copy > .whatsapp-link { width: fit-content; }
+  .faq-list { margin-top: 48px; }
+  .expandable-card h3 button { font-size: 24px; }
+  .site-footer { margin-top: 80px; }
+}
+@media (min-width: 1000px) {
+  .has-photo .hero-layout { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 24px; }
+  .split-layout { grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 64px; align-items: start; }
+  .sticky-copy { position: sticky; top: calc(var(--header-height) + 32px); }
+  .timeline-item { padding: 32px; gap: 24px; }
+  .step-number { font-size: 56px; }
+  .pillars-layout { grid-template-columns: minmax(0,4fr) minmax(0,8fr); gap: 48px; }
+  .pillars-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pillar-card { padding: 32px; min-height: 250px; transition: background-color var(--motion-duration) ease; }
+  .pillar-card:hover { background: var(--tint-hover); }
+  .pillar-card:last-child { grid-column: 1 / -1; }
+  .pillar-card h3 button { display: none; }
+  .pillar-desktop-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; font-size: 28px; line-height: 1.25; }
+  .pillar-card .expand-panel { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: 16px; }
+  .pillar-card .expand-description { padding-bottom: 0; }
+  .has-photo .about-layout { grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .timeline-item, .step-number, .expand-panel { transition: none; } }
